@@ -34,6 +34,210 @@
     }
     </script>
     <style>
+        /* 전체 배경 및 기본 폰트, 색상 */
+body {
+  margin: 0; padding: 0;
+  background-color: #FFF8E8; /* 따뜻한 아이보리 배경 */
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #144620; /* 짙은 녹색 글자 */
+  overflow-x: hidden;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+/* 눈송이 애니메이션 - 은은한 눈 내림 효과 */
+@keyframes snowFall {
+  0% { transform: translateY(-10px); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+.snowflake {
+  position: fixed;
+  color: #D9AD55; /* 골드 눈송이 */
+  font-size: 1em;
+  user-select: none;
+  pointer-events: none;
+  z-index: 9999;
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.snowflake:nth-child(1) { left: 10%; animation-duration: 12s; animation-delay: 0s; }
+.snowflake:nth-child(2) { left: 30%; animation-duration: 15s; animation-delay: 3s; font-size: 1.2em;}
+.snowflake:nth-child(3) { left: 50%; animation-duration: 10s; animation-delay: 6s; font-size: 0.8em; }
+.snowflake:nth-child(4) { left: 70%; animation-duration: 14s; animation-delay: 2s; font-size: 1.1em; }
+.snowflake:nth-child(5) { left: 90%; animation-duration: 13s; animation-delay: 4s; font-size: 0.9em; }
+
+/* 탭 메뉴 스타일 */
+nav.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+nav.tabs button {
+  background: linear-gradient(45deg, #B52B35, #176B45); /* 크리스마스 레드+그린 */
+  border: 2px solid #D9AD55; /* 골드 테두리 */
+  color: #FFF8E8;
+  padding: 0.8rem 1.6rem;
+  margin: 0 0.3rem;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+nav.tabs button:hover,
+nav.tabs button.active {
+  background: #176B45;
+  box-shadow: 0 0 10px #D9AD55;
+}
+
+/* 표 스타일 */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+thead tr {
+  background-color: #176B45;
+  color: #1E1B18; /* 짙은 갈색 */
+}
+thead th {
+  padding: 0.75rem 1rem;
+  border-bottom: 3px solid #D9AD55; /* 골드 테두리 강조 */
+}
+tbody td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #D9AD55;
+  color: #144620; /* 짙은 녹색 */
+}
+tbody tr:nth-child(even) {
+  background-color: #FFF8E8;
+}
+tbody tr:hover {
+  background-color: #FFF1C7; /* 밝은 골드 */
+}
+
+/* 버튼 스타일 */
+button.action-btn {
+  background-color: #B52B35;
+  border: 2px solid #D9AD55;
+  color: #FFF8E8;
+  padding: 0.5rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+button.action-btn:hover {
+  background-color: #176B45;
+  box-shadow: 0 0 10px #D9AD55;
+}
+
+/* 카드(노트, 쉬는 시간 등) 스타일 */
+.card {
+  background: #FFF8E8;
+  border: 2px solid #D9AD55;
+  border-radius: 15px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  color: #144620;
+}
+
+/* 입력창, 날짜 선택기, 검색창 스타일 */
+input[type="text"],
+input[type="date"],
+select {
+  background: #FFF8E8;
+  border: 2px solid #176B45;
+  border-radius: 12px;
+  padding: 0.4rem 0.8rem;
+  font-size: 1rem;
+  color: #144620;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus {
+  border-color: #B52B35;
+  box-shadow: 0 0 8px #D9AD55;
+  outline: none;
+  background: #FFF8E8;
+  color: #144620;
+}
+
+/* 다크 모드 */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #E4DCCF;
+  }
+  nav.tabs button {
+    background: linear-gradient(45deg, #B52B35, #176B45);
+    color: #FFF8E8;
+    border: 2px solid #D9AD55;
+    box-shadow: none;
+  }
+  nav.tabs button.active,
+  nav.tabs button:hover {
+    background: #176B45;
+    box-shadow: 0 0 10px #D9AD55;
+  }
+  table {
+    background-color: #1F1F1F;
+    box-shadow: 0 4px 10px rgba(217,173,85,0.3);
+  }
+  thead tr {
+    background-color: #176B45;
+    color: #FFF8E8;
+    border-bottom: 3px solid #D9AD55;
+  }
+  tbody td {
+    border-bottom: 1px solid #D9AD55;
+    color: #E4DCCF;
+  }
+  tbody tr:nth-child(even) {
+    background-color: #262626;
+  }
+  tbody tr:hover {
+    background-color: #3A4A3F;
+  }
+  button.action-btn {
+    background-color: #B52B35;
+    color: #FFF8E8;
+    border: 2px solid #D9AD55;
+    box-shadow: none;
+  }
+  button.action-btn:hover {
+    background-color: #176B45;
+    box-shadow: 0 0 10px #D9AD55;
+  }
+  .card {
+    background: #1D1D1D;
+    border: 2px solid #D9AD55;
+    color: #E4DCCF;
+    box-shadow: 0 4px 8px rgba(217,173,85,0.3);
+  }
+  input[type="text"],
+  input[type="date"],
+  select {
+    background: #262626;
+    border: 2px solid #176B45;
+    color: #E4DCCF;
+  }
+  input[type="text"]:focus,
+  input[type="date"]:focus,
+  select:focus {
+    border-color: #B52B35;
+    box-shadow: 0 0 8px #D9AD55;
+    background: #262626;
+    color: #E4DCCF;
+  }
+}
         table, th, td {
             border: 1px solid #66ccff; /* 테두리 푸른색 */
             border-collapse: collapse;
